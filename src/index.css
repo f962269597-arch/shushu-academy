@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink-900: #0d0d1a;
+  --color-ink-800: #1a1a2e;
+  --color-ink-700: #16213e;
+  --color-ink-600: #1a2744;
+  --color-ink-500: #253a5e;
+  --color-parchment: #e8d5b7;
+  --color-parchment-light: #f5ecd7;
+  --color-cinnabar: #c41e3a;
+  --color-cinnabar-light: #e8485e;
+  --color-gold: #d4a574;
+  --color-gold-light: #e8c9a0;
+  --color-gold-dark: #b8860b;
+  --color-jade: #5b8c5a;
+  --color-jade-light: #7cb87b;
+  --font-display: "Noto Serif SC", "SimSun", "STSong", serif;
+  --font-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-ink-900);
+  color: var(--color-parchment);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink-900);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold-dark);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+}
+
+/* Glass morphism utility */
+.glass {
+  background: rgba(26, 26, 46, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 165, 116, 0.15);
+  border-radius: 12px;
+}
+
+.glass-strong {
+  background: rgba(22, 33, 62, 0.85);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 165, 116, 0.25);
+  border-radius: 16px;
+}
+
+/* Text glow for mystical feel */
+.text-glow-gold {
+  text-shadow: 0 0 20px rgba(212, 165, 116, 0.5), 0 0 40px rgba(212, 165, 116, 0.2);
+}
+
+.text-glow-red {
+  text-shadow: 0 0 20px rgba(196, 30, 58, 0.5), 0 0 40px rgba(196, 30, 58, 0.2);
+}
+
+/* Card hover effect */
+.card-hover {
+  transition: all 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(212, 165, 116, 0.2);
+  border-color: rgba(212, 165, 116, 0.4);
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.5); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 10px rgba(212, 165, 116, 0.3); }
+  50% { box-shadow: 0 0 25px rgba(212, 165, 116, 0.6); }
+}
+
+.animate-sparkle {
+  animation: sparkle 3s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
